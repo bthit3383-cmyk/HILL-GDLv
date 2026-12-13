@@ -3,276 +3,239 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HYPER IMPOSSIBLE LEVEL LIST — FULL EDITION</title>
+  <title>HYPER IMPOSSIBLE LEVEL LIST</title>
   <style>
-    :root {
-      --bg: #04050a;
-      --surface: rgba(16, 19, 34, 0.86);
-      --surface-deep: rgba(7, 9, 17, 0.95);
-      --border: rgba(244, 63, 94, 0.28);
-      --rose: #fb7185;
-      --crimson: #e11d48;
-      --violet: #a855f7;
-      --cyan: #38bdf8;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
     body {
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(225, 29, 72, 0.25), transparent 42%),
-        radial-gradient(circle at 88% 15%, rgba(168, 85, 247, 0.24), transparent 45%),
-        radial-gradient(circle at 50% 95%, rgba(56, 189, 248, 0.14), transparent 48%),
-        var(--bg);
-      color: var(--text);
-      padding: 18px 14px 64px;
-      overflow-x: hidden;
+      background: #070913;
+      color: #f8fafc;
+      padding: 16px 14px 50px;
+      line-height: 1.5;
     }
-
-    @keyframes enterUp {
-      from { opacity: 0; transform: translateY(14px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes floatBadge {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-
-    @keyframes auraPulse {
-      0%, 100% { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(244, 63, 94, 0.22); }
-      50% { box-shadow: 0 14px 38px rgba(0, 0, 0, 0.6), 0 0 28px rgba(168, 85, 247, 0.28); }
-    }
-
-    @keyframes barFlow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
-
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
+    .wrap { max-width: 680px; margin: 0 auto; }
     .hero {
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px 18px;
+      background: #111629;
+      border: 1px solid #f43f5e;
+      border-radius: 18px;
+      padding: 20px 16px;
       text-align: center;
       margin-bottom: 16px;
-      animation: enterUp 0.45s ease, auraPulse 4.2s infinite ease-in-out;
     }
-
-    .top-tags {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 4px 11px;
-      border-radius: 999px;
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: #311024;
       color: #fda4af;
-      background: rgba(225, 29, 72, 0.16);
-      border: 1px solid rgba(251, 113, 133, 0.4);
+      margin: 2px;
     }
-
-    .tag.maker {
-      color: #e9d5ff;
-      background: rgba(168, 85, 247, 0.18);
-      border-color: rgba(168, 85, 247, 0.45);
+    h1 {
+      font-size: 24px;
+      color: #fb7185;
+      margin: 10px 0;
     }
-
-    .hero h1 {
-      font-size: 1.72rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #ffffff, #fda4af, #c084fc, #7dd3fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .support {
+      background: #2b2109;
+      border: 1px solid #f59e0b;
+      color: #fde68a;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 10px;
       margin-bottom: 10px;
+      font-size: 14px;
     }
-
-    .support-banner {
-      font-size: 0.94rem;
-      font-weight: 800;
-      color: #fef08a;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.36);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      animation: floatBadge 3.4s ease-in-out infinite;
-    }
-
-    .creator-credit {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 14px;
-    }
-
-    .creator-credit strong {
-      color: #fff;
-    }
-
+    .credit { font-size: 13px; color: #cbd5e1; margin-bottom: 14px; }
     .yt-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      display: block;
       width: 100%;
-      padding: 12px 16px;
-      border-radius: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #e11d48;
+      color: #fff;
+      font-weight: bold;
       text-decoration: none;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.95rem;
-      background: linear-gradient(135deg, #e11d48, #9f1239);
-      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.34);
-      transition: transform 0.15s ease;
     }
-
-    .yt-btn:active {
-      transform: scale(0.98);
-    }
-
-    .search-input {
+    .search {
       width: 100%;
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--rose);
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
-      scrollbar-width: none;
-    }
-
-    .filter-row::-webkit-scrollbar {
-      display: none;
-    }
-
-    .filter-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn.active {
-      background: linear-gradient(90deg, #e11d48, #9333ea);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: #111629;
       color: #fff;
-      border-color: transparent;
+      font-size: 15px;
+      margin-bottom: 12px;
     }
-
-    .level-card {
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 14px;
-      animation: enterUp 0.35s ease;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    .filters { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 14px; }
+    .f-btn {
+      padding: 7px 12px;
+      border-radius: 99px;
+      border: 1px solid #334155;
+      background: #111629;
+      color: #cbd5e1;
+      font-weight: bold;
+      font-size: 13px;
+      white-space: nowrap;
     }
-
-    .level-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(251, 113, 133, 0.55);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    .f-btn.active { background: #e11d48; color: #fff; border-color: #e11d48; }
+    .card {
+      background: #111629;
+      border: 1px solid #283149;
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
     }
-
-    .level-card.top-apex {
-      border-color: rgba(244, 63, 94, 0.65);
-      box-shadow: 0 0 24px rgba(225, 29, 72, 0.18);
+    .card.top { border-color: #f43f5e; }
+    .card-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .title { font-size: 17px; font-weight: bold; color: #fff; }
+    .tier {
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: #311024;
+      color: #fda4af;
+      white-space: nowrap;
     }
-
-    .card-top {
+    .sub { font-size: 13px; color: #f472b6; margin-bottom: 6px; font-weight: bold; }
+    .desc { font-size: 13px; color: #94a3b8; margin-bottom: 10px; }
+    .bar-bg { width: 100%; height: 8px; background: #1e293b; border-radius: 99px; overflow: hidden; margin: 6px 0 12px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #e11d48, #a855f7); }
+    .id-row {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .level-title {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .tier-badge {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      color: #fecdd3;
-      background: rgba(225, 29, 72, 0.22);
-      border: 1px solid rgba(251, 113, 133, 0.48);
-    }
-
-    .level-sub {
-      font-size: 0.82rem;
-      color: #f472b6;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .level-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.48;
-      margin-bottom: 12px;
-    }
-
-    .spec-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .spec-box {
-      background: var(--surface-deep);
-      border: 1px solid rgba(148, 163, 184, 0.14);
+      align-items: center;
+      background: #070913;
+      border: 1px dashed #fb7185;
+      padding: 9px 12px;
       border-radius: 10px;
-      padding
+      font-family: monospace;
+      font-size: 14px;
+      color: #fecdd3;
+    }
+    .copy-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      background: #9333ea;
+      color: #fff;
+      font-weight: bold;
+      font-size: 12px;
+    }
+    .copy-btn.ok { background: #16a34a; }
+    footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <span class="badge">BEYOND EXTREME DEMON</span>
+      <span class="badge">สร้างโดย กาฟิว (บัณฑิต)</span>
+      <h1>HYPER IMPOSSIBLE LEVEL LIST</h1>
+      <div class="support">💛 โปรดสนับสนุนช่องผมด้วยนะครับใครมาใช้เนี่ย</div>
+      <p class="credit">เว็บไซต์นี้จัดทำและดูแลโดย <strong>กาฟิว (บัณฑิต)</strong> — รวมด่านระดับ Impossible ที่โหดเกินขีดจำกัด</p>
+      <a class="yt-btn" href="https://www.youtube.com/@thecommunitygames" target="_blank">▶ ไปที่ช่อง @thecommunitygames</a>
+    </div>
+
+    <input type="text" id="q" class="search" placeholder="ค้นหาชื่อด่าน หรือ Level ID..." oninput="filterList()">
+
+    <div class="filters">
+      <button class="f-btn active" onclick="setTier('all', this)">ทั้งหมด (6)</button>
+      <button class="f-btn" onclick="setTier('entry', this)">Hyper Entry</button>
+      <button class="f-btn" onclick="setTier('core', this)">Hyper Core</button>
+      <button class="f-btn" onclick="setTier('apex', this)">Hyper Apex</button>
+    </div>
+
+    <div id="list">
+      <div class="card" data-tier="entry">
+        <div class="card-top"><div class="title">#6 — Granpa Xtreme Demon</div><span class="tier">HYPER ENTRY</span></div>
+        <div class="sub">By Zylenox & more • จุดเริ่มต้นโซน Impossible</div>
+        <div class="desc">ด่านเปิดหัวลิสต์ที่ยกระดับความปั่นและความแม่นยำขึ้นจาก Extreme Demon ปกติ</div>
+        <div style="font-size:12px;">ความโหด: 82%</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:82%"></div></div>
+        <div class="id-row"><span>ID: <b id="id6">68696827</b></span><button class="copy-btn" onclick="cp('id6', this)">ก๊อป ID</button></div>
+      </div>
+
+      <div class="card" data-tier="entry">
+        <div class="card-top"><div class="title">#5 — Silent Circles (Original)</div><span class="tier">HYPER ENTRY</span></div>
+        <div class="sub">By Sailent & Cyrillic • ตำนาน Wave นรก</div>
+        <div class="desc">ต้นตำรับด่าน Nine Circles ระดับ Impossible ที่มี Mini Wave สปีดสูงและ Spam สุดโหด</div>
+        <div style="font-size:12px;">ความโหด: 87%</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:87%"></div></div>
+        <div class="id-row"><span>ID: <b id="id5">59075347</b></span><button class="copy-btn" onclick="cp('id5', this)">ก๊อป ID</button></div>
+      </div>
+
+      <div class="card" data-tier="core">
+        <div class="card-top"><div class="title">#4 — Unnerfed Sakupen Circles</div><span class="tier">HYPER CORE</span></div>
+        <div class="sub">By Nick24 • เวอร์ชันไม่เนิร์ฟ</div>
+        <div class="desc">เวอร์ชันต้นฉบับก่อนปรับลดความยาก เต็มไปด้วยจังหวะ Frame-Perfect ในช่อง Wave แคบสุดขีด</div>
+        <div style="font-size:12px;">ความโหด: 92%</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:92%"></div></div>
+        <div class="id-row"><span>ID: <b id="id4">76962930</b></span><button class="copy-btn" onclick="cp('id4', this)">ก๊อป ID</button></div>
+      </div>
+
+      <div class="card" data-tier="core">
+        <div class="card-top"><div class="title">#3 — Unnerfed Innards</div><span class="tier">HYPER CORE</span></div>
+        <div class="sub">By Kaito • ความเร็วสูงและกด Orb เสี้ยววินาที</div>
+        <div class="desc">ด่านในตำนานสาย Impossible List ที่บีบทุกการกด Orb และ Ship ให้แทบไม่มีช่องว่าง</div>
+        <div style="font-size:12px;">ความโหด: 95%</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:95%"></div></div>
+        <div class="id-row"><span>ID: <b id="id3">25634340</b></span><button class="copy-btn" onclick="cp('id3', this)">ก๊อป ID</button></div>
+      </div>
+
+      <div class="card" data-tier="apex">
+        <div class="card-top"><div class="title">#2 — Tax Evasion</div><span class="tier">HYPER APEX</span></div>
+        <div class="sub">By Skub & more • ตัวตึงสาย Impossible List</div>
+        <div class="desc">ด่านระดับท็อปที่ขึ้นชื่อเรื่องความยาว ความเร็ว และจังหวะกดเกินขีดจำกัด</div>
+        <div style="font-size:12px;">ความโหด: 98%</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:98%"></div></div>
+        <div class="id-row"><span>ID: <b id="id2">78926525</b></span><button class="copy-btn" onclick="cp('id2', this)">ก๊อป ID</button></div>
+      </div>
+
+      <div class="card top" data-tier="apex">
+        <div class="card-top"><div class="title">#1 — Ton 618 (Impossible Ver.)</div><span class="tier">TOP #1 APEX</span></div>
+        <div class="sub">By Viwi & more • จุดสูงสุดแห่งความโหด</div>
+        <div class="desc">ด่านระดับตำนานที่ถูกยกให้เป็นหนึ่งในด่าน Impossible ที่โหดที่สุด ทั้งความเร็วและ Frame-Perfect ตลอดด่าน</div>
+        <div style="font-size:12px;">ความโหด: 100%</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div>
+        <div class="id-row"><span>ID: <b id="id1">81503516</b></span><button class="copy-btn" onclick="cp('id1', this)">ก๊อป ID</button></div>
+      </div>
+    </div>
+
+    <footer>HYPER IMPOSSIBLE LEVEL LIST • สร้างโดย กาฟิว (บัณฑิต)</footer>
+  </div>
+
+  <script>
+    var tier = 'all';
+    function setTier(t, btn) {
+      tier = t;
+      var btns = document.querySelectorAll('.f-btn');
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+      btn.classList.add('active');
+      filterList();
+    }
+    function filterList() {
+      var q = document.getElementById('q').value.toLowerCase();
+      var cards = document.querySelectorAll('.card');
+      for (var i = 0; i < cards.length; i++) {
+        var okTier = (tier === 'all' || cards[i].getAttribute('data-tier') === tier);
+        var okText = cards[i].innerText.toLowerCase().indexOf(q) !== -1;
+        cards[i].style.display = (okTier && okText) ? '' : 'none';
+      }
+    }
+    function cp(id, btn) {
+      var txt = document.getElementById(id).innerText;
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      btn.innerText = 'ก๊อปแล้ว!';
+      btn.classList.add('ok');
+      setTimeout(function() { btn.innerText = 'ก๊อป ID'; btn.classList.remove('ok'); }, 1500);
+    }
+  </script>
+</body>
+</html>
